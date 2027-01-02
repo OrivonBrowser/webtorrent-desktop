@@ -1,0 +1,58 @@
+{
+  "id": "io.webtorrent.desktop.orivon-port",
+  "domain": "webtorrent.orivonstack.eth",
+  "electron": {
+    "main": "index.js",
+    "page": [
+      "static/main.html",
+      "static/webtorrent.html"
+    ],
+    "build": "npm run build",
+    "files": [
+      "static"
+    ]
+  },
+  "capabilities": {
+    "net": {
+      "tcp": {
+        "connect": [
+          "*:*"
+        ],
+        "listen": {
+          "network": [
+            "49152-65535"
+          ]
+        }
+      },
+      "udp": {
+        "bind": {
+          "network": [
+            "49152-65535"
+          ]
+        },
+        "send": [
+          "*:*"
+        ]
+      },
+      "https": {
+        "connect": [
+          "*:*"
+        ]
+      },
+      "concurrentSockets": 200
+    },
+    "fs": {
+      "quotaBytes": 53687091200
+    },
+    "protocols": [
+      "magnet"
+    ]
+  },
+  "gate": {
+    "title": "WebTorrent",
+    "description": "The streaming torrent app",
+    "icon": "static/WebTorrent.png",
+    "address": "webtorrent.orivonstack.eth"
+  },
+  "ipns": "k51qzi5uqu5dm0v7emn6w75m1jiq7d3e1f4mpulzxslvinf2vupzhnlzz6m2b6"
+}
